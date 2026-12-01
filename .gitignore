@@ -1,0 +1,13 @@
+cdk.out/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+demo.md
+.DS_Store
+
+# Local deploy artifacts / account-specific context
+cdk.context.json
+gpu-outputs.json

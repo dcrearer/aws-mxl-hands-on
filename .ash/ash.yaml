@@ -1,0 +1,16 @@
+# Automated Security Helper (ASH) configuration.
+# Run locally with: ash --mode local   (or via the ASH MCP scan_directory tool)
+project_name: aws-mxl-hands-on
+
+global_settings:
+  severity_threshold: MEDIUM
+
+  # Scan source, not build output. cdk.out is generated CloudFormation; cdk-nag
+  # already validates the CDK layer natively, so we do not re-scan the synth.
+  # Patterns need a glob to match files *under* a directory (bare "cdk.out"
+  # matches only the dir entry itself, not its contents).
+  ignore_paths:
+    - path: "cdk.out/**"
+      reason: Generated CDK build output; covered by cdk-nag at synth
+    - path: ".venv/**"
+      reason: Third-party virtual environment
