@@ -26,6 +26,7 @@ On first boot (`assets/bootstrap.sh`, runs unattended via cloud-init), the host 
 - **inotify limits and a TAI-disciplined clock** (`chrony` with `leapsectz right/UTC`): the mxl-stack functions derive grain positions from `CLOCK_TAI` and need the 37 s kernel offset set, which the CBC-only path did not require.
 - A clone of `cbcrc/mxl-hands-on` at `~/mxl-hands-on` and a `docker compose pull` of the exercise 1-4 images.
 - A clone of `LeeO86/mxl-stack` at `~/mxl-stack`, its single-host `.env` written with this host's private IP, and a `docker compose pull` of the core, extras and FlowXer images (exercises 6-10). The FlowXer image is pulled even on the CPU host so it is ready once a GPU is added.
+- A clone of `cbcrc/mxl-api-bench` at `~/mxl-api-bench` and a pull of its **published** image (`docker-compose.published.yml`) for exercise 12 — no SDK source build, unlike the tools image below.
 
 The NVIDIA GPU driver is **not** installed at boot — exercise 10 installs it
 interactively (`exercises/tools/install-gpu.sh`), because the driver usually needs
@@ -103,6 +104,10 @@ single-host stack (also pre-provisioned at `~/mxl-stack`): standing up the NMOS
 registry and crosspoint, routing MXL flows over IS-05, SRT contribution with the SRT
 gateway, audio mixing and scopes, (GPU-only) vision mixing with FlowXer, and fronting
 the SRT gateway with an AWS Elemental MediaConnect flow (the opt-in stack above).
+
+Exercise 12 is a standalone CBC tool, [`cbcrc/mxl-api-bench`](https://github.com/cbcrc/mxl-api-bench)
+(pre-provisioned at `~/mxl-api-bench`): a web UI that exercises all 42 MXL C ABI
+calls across parallel lanes and times each one, for probing the SDK itself.
 
 ## Test and scan
 

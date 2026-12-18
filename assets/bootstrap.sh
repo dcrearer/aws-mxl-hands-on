@@ -236,6 +236,21 @@ sudo -u ubuntu sed -i "s|^HOST_IP=.*|HOST_IP=${HOST_IP}|" "${STACK_DIR}/.env"
 # .env before exposing the stack on any shared network (see exercise 10).
 (cd "${STACK_DIR}" && docker compose --profile extras --profile flowxer pull || true)
 
+# --- mxl-api-bench: clone and pre-pull the published image (exercise 12) ---
+# A benchmarking/diagnostics UI that exposes all 42 MXL C ABI calls as queueable
+# steps across parallel lanes and times each call (duration_us). CPU-only, one web
+# UI on 9607 reached from the on-host DCV browser (loopback), so no new ingress.
+# We use the PUBLISHED image via docker-compose.published.yml, so there is NO SDK
+# source build here (unlike the mxl-tools image below). The published compose binds
+# a host domain dir and expects a domain_def.json in it; exercise 12 seeds that per
+# session (tmpfs is wiped on reboot), so nothing domain-related is done at boot.
+MXL_API_BENCH_COMMIT="ed244d94ed13c393d03d352ce6446247148f820f"  # pragma: allowlist secret (public git SHA) gitleaks:allow
+sudo -u ubuntu git clone https://github.com/cbcrc/mxl-api-bench.git /home/ubuntu/mxl-api-bench
+if [ -n "${MXL_API_BENCH_COMMIT}" ]; then
+  sudo -u ubuntu git -C /home/ubuntu/mxl-api-bench checkout "${MXL_API_BENCH_COMMIT}"
+fi
+(cd /home/ubuntu/mxl-api-bench && docker compose -f docker-compose.published.yml pull || true)
+
 # --- Build the exercise-5 tools image in the background ---
 # mxl-info / mxl-video-probe / mxl-data-probe / mxl-gst-sink are not in the CBC
 # images. We build them from the SDK's own example image. Pinned to a specific

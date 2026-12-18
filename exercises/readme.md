@@ -18,7 +18,9 @@ Exercises 1-5 are a faithful port of the CBC originals. Exercises 6-11 are new a
 built on the [mxl-stack](https://github.com/LeeO86/mxl-stack) single-host stack
 (pre-provisioned at `~/mxl-stack`) — the production-style functions, the NMOS
 registry and crosspoint, and IS-05 routing. See [mxl-stack exercises](#mxl-stack-exercises-610)
-below for their shared preflight.
+below for their shared preflight. Exercise 12 is a standalone CBC tool
+([mxl-api-bench](https://github.com/cbcrc/mxl-api-bench), pre-provisioned at
+`~/mxl-api-bench`) for probing the SDK's C ABI directly.
 
 ## Preflight (run once per SSH session)
 
@@ -51,6 +53,7 @@ same domain, so leftovers from a previous exercise can confuse the next.
 | [9](exercise-9.md) | Mix audio and read levels on the scopes | SSH + DCV browser |
 | [10](exercise-10.md) | Vision mixing with FlowXer (GPU host) | SSH + DCV browser |
 | [11](exercise-11.md) | SRT contribution through AWS Elemental MediaConnect | SSH + DCV browser + cloud |
+| [12](exercise-12.md) | Probe the MXL C ABI with mxl-api-bench | SSH + DCV browser |
 
 Exercise 5 uses a **tools image** (`mxl-tools:latest`) because the CBC images ship
 only `mxl-info`. On a fresh deploy the host bootstrap **builds it automatically in
